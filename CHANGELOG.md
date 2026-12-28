@@ -4,6 +4,8 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-28
+
 ### Agregado
 
 - Clave `reports.missing_callback_log_level`: nivel del aviso de log que queda cuando se pide un
