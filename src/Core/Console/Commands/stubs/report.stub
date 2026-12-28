@@ -1,0 +1,43 @@
+<?php
+
+namespace App\Said\Reports;
+
+use Said\ReportHub\Contracts\Report;
+use Illuminate\Database\Eloquent\Builder;
+use Said\ReportHub\Criteria\DateRangeCriteria;
+use Said\ReportHub\Headers\TextHeader;
+use Said\ReportHub\Models\ReportUser;
+
+/**
+ * Texts live in resources/lang/{es,en}/reports.php under
+ * catalog.<slug> (title, description, filters.*, headers.*).
+ * The slug is static::uri().
+ *
+{{ enum }}
+ */
+class {{ class }} extends Report
+{
+    public function query(): Builder
+    {
+        return ReportUser::query();
+    }
+
+    public function filters(): array
+    {
+        return [
+            'created_at' => new DateRangeCriteria('created_at', $this->trans('filters.created_at.label')),
+        ];
+    }
+
+    public function headers(): array
+    {
+        return [
+            new TextHeader($this->trans('headers.id'), 'id'),
+        ];
+    }
+
+    public function getActions(): array
+    {
+        return [];
+    }
+}

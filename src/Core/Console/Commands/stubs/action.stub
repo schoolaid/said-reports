@@ -1,0 +1,37 @@
+<?php
+
+namespace App\Said\Reports\Actions;
+
+use Illuminate\Http\Request;
+use Said\ReportHub\Contracts\ReportActionInterface;
+use Said\ReportHub\Traits\AuthorizableTrait;
+
+class {{ class }} implements ReportActionInterface
+{
+    use AuthorizableTrait;
+
+    public function execute(mixed $reportInstance, Request $request, mixed $row = null): mixed
+    {
+        return response()->json(['message' => 'Acción ejecutada correctamente.']);
+    }
+
+    public function getType(): string
+    {
+        return '{{ type }}';
+    }
+
+    public function getLabel(): string
+    {
+        return '{{ class }}';
+    }
+
+    public function getConfirmationMessage(): string
+    {
+        return 'Confirm the action';
+    }
+
+    public function getConfirmation(): bool
+    {
+        return true;
+    }
+}

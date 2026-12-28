@@ -1,0 +1,21 @@
+// Los tipos de la app mínima. scripts/probar.sh lo copia a la raíz de su copia del panel, que hace
+// de raíz de la app: así "paths" queda como lo escribe frontend/README.md.
+{
+  "compilerOptions": {
+    "noEmit": true,
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "target": "ESNext",
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "strict": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "types": ["vite/client"],
+    "paths": {
+      "@/modules/nadota": ["./node_modules/@schoolaid/nadota-vue/src/nadota"],
+      "@/modules/nadota/*": ["./node_modules/@schoolaid/nadota-vue/src/nadota/*"],
+      "@/*": ["./consumidor/*"]
+    }
+  },
+  "files": ["consumidor/app.ts"]
+}
