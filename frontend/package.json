@@ -1,6 +1,6 @@
 {
   "name": "@schoolaid/reports-vue",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Panel de reportes (Vue 3): el núcleo (catálogo, filtros, tabla y exportación) y, aparte, el constructor de reportes personalizados.",
   "license": "MIT",
   "private": true,
