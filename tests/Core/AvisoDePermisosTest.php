@@ -13,6 +13,8 @@ class AvisoAccion extends ReportAction {}
 
 class AvisoConPermiso extends ReporteDePrueba {}
 
+class AvisoEnDebug extends ReporteDePrueba {}
+
 it('avisa una sola vez por clase cuando un permiso no está definido y permite', function () {
     Log::spy();
     $preguntan = [new AvisoReporteUno, new AvisoReporteDos, new AvisoAccion];
@@ -38,5 +40,19 @@ it('con un permiso definido pregunta y no avisa', function () {
 
     expect($report->can(Request::create('/'), 'view-report'))->toBeFalse();
 
+    Log::shouldNotHaveReceived('warning');
+});
+
+it('el nivel del aviso sale de reports.missing_callback_log_level', function () {
+    config(['reports.missing_callback_log_level' => 'debug']);
+    Log::spy();
+    $report = new AvisoEnDebug;
+
+    expect($report->can(Request::create('/'), 'view-report'))->toBeTrue()
+        ->and($report->can(Request::create('/'), 'view-report'))->toBeTrue();
+
+    Log::shouldHaveReceived('debug')
+        ->with('ReportHub: No authorization callback set for ' . AvisoEnDebug::class . '. Defaulting to allow.')
+        ->once();
     Log::shouldNotHaveReceived('warning');
 });

@@ -52,6 +52,7 @@ hacen ninguna otra comprobación de acceso.
 | `pdf_logo` | `null` | Logo de los PDF; `null`, sin logo. |
 | `access` | `RoleAccess` | Implementación de `ReportAccess`. |
 | `use_database_filtering` | `true` | `RoleAccess` exige fila activa en `said_reports`. |
+| `missing_callback_log_level` | `'warning'` | Nivel (PSR-3) del aviso de permiso sin `setAuthorizationCallback()`. |
 
 `config/builder.php` se fusiona dentro de `reports` (en la app, `reports.builder.*`,
 `reports.path_sources` y `reports.custom.*`):
@@ -150,7 +151,8 @@ Un reporte o una acción admiten además `setAuthorizationCallback()`, que **sol
 - `execute-action` quita la acción del detalle; su ruta la ejecuta igual.
 
 Para impedir el acceso usa `ReportAccess`; para impedir una acción, compruébalo dentro de
-`execute()`. Sin callback se permite y se anota una advertencia en el log, una vez por clase.
+`execute()`. Sin callback se permite y se anota un aviso en el log, una vez por clase, con el nivel
+de `missing_callback_log_level` (`warning` por defecto).
 
 ## Reportes que no son clases: `ReportProvider`
 

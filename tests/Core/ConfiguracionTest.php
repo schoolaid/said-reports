@@ -33,7 +33,8 @@ it('trae los valores por defecto de las claves nuevas', function () {
         ->and(config('reports'))->toHaveKey('pdf_logo')
         ->and(config('reports.pdf_logo'))->toBeNull()
         ->and(config('reports.cache_key'))->toBe('said.reports.list')
-        ->and(config('reports.api_prefix'))->toBe('reports-api');
+        ->and(config('reports.api_prefix'))->toBe('reports-api')
+        ->and(config('reports.missing_callback_log_level'))->toBe('warning');
 });
 
 it('sin prefijo las rutas se llaman said.reports', function () {

@@ -21,4 +21,8 @@ return [
     // Quién ve qué (Access\ReportAccess). La app pone aquí su subclase de RoleAccess.
     'access' => \Said\ReportHub\Access\RoleAccess::class,
     'use_database_filtering' => true,
+    // Nivel (PSR-3) del aviso que queda cuando se pide un permiso a un reporte o una acción sin
+    // setAuthorizationCallback(); sale una vez por clase y proceso. Una app donde eso es lo normal
+    // puede bajarlo a `debug`.
+    'missing_callback_log_level' => 'warning',
 ];

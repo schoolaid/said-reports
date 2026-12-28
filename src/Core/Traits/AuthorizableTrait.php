@@ -42,8 +42,9 @@ trait AuthorizableTrait
 
     /**
      * Lo que responde el callback de setAuthorizationCallback(). Sin él devuelve `true` y queda
-     * un aviso en el log. Quien lo llama decide qué hacer con la respuesta; para impedir el
-     * acceso usa Access\ReportAccess o comprueba dentro de execute().
+     * un aviso en el log, con el nivel de `reports.missing_callback_log_level`. Quien lo llama
+     * decide qué hacer con la respuesta; para impedir el acceso usa Access\ReportAccess o
+     * comprueba dentro de execute().
      *
      * @param Request $request La petición actual.
      * @param string $ability El nombre del permiso.
@@ -58,7 +59,8 @@ trait AuthorizableTrait
 
         if (! isset(self::$warnedWithoutCallback[static::class])) {
             self::$warnedWithoutCallback[static::class] = true;
-            Log::warning('ReportHub: No authorization callback set for ' . static::class . '. Defaulting to allow.');
+            $level = config('reports.missing_callback_log_level', 'warning');
+            Log::{$level}('ReportHub: No authorization callback set for ' . static::class . '. Defaulting to allow.');
         }
 
         return true;
