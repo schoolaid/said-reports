@@ -4,6 +4,11 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ## [Unreleased]
 
+### Corregido
+
+- Cuando un error de validación trae un solo mensaje y es el mismo del cuerpo de la respuesta (por
+  ejemplo, el tope de filas al exportar), el panel lo muestra sin el prefijo «Error de validación:».
+
 ## [0.1.1] - 2026-12-28
 
 ### Agregado

@@ -225,6 +225,17 @@ describe('reportErrorMessage — los 422', () => {
     ).toBe('saidReports.validationError|Hay demasiadas filas., Acorta el rango.')
   })
 
+  it('el tope de filas del export, que repite el mensaje en validation.errors, sale sin prefijo', () => {
+    expect(
+      leer({
+        success: false,
+        message: 'Hay demasiadas filas.',
+        errors: { general: ['Hay demasiadas filas.'] },
+        validation: { errors: ['Hay demasiadas filas.'] },
+      }),
+    ).toBe('Hay demasiadas filas.')
+  })
+
   it('un 422 que solo trae errors se explica', () => {
     expect(
       leer({

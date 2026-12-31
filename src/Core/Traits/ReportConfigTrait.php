@@ -245,7 +245,6 @@ trait ReportConfigTrait
 
     private static function enumReader(): ReportEnumReader
     {
-        // El valor por defecto va también aquí: la configuración del paquete solo se mezcla en consola.
         return app(config('reports.enum_reader', AttributesEnumReader::class));
     }
 }

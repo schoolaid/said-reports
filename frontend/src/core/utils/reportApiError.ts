@@ -86,7 +86,8 @@ export const parseValidationMessages = (data: unknown): string[] => {
 /**
  * Texto para el admin a partir de un error del API de reportes:
  * - 4xx con `validation` o `errors` → «Error de validación: …» con cada mensaje una sola vez. Si
- *   solo hay `errors` y repite el `message` (tope de filas del export), ese mensaje sin prefijo;
+ *   el único mensaje repite el `message`/`error` del cuerpo (tope de filas del export), venga en
+ *   `errors` o en `validation`, ese mensaje sin prefijo;
  * - cualquier otro 4xx con `error`/`message` → ese texto;
  * - 5xx, red caída o sin cuerpo → `fallbackKey`. Nunca el detalle técnico de un 5xx ni el
  *   «Request failed with status code 500» de axios.
@@ -116,7 +117,7 @@ export const reportErrorMessage = (
   const messages = [...new Set(parseValidationMessages(body).map((message) => own(message)!))]
   if (messages.length === 0) return summary || t(fallbackKey)
 
-  if (!body.validation && messages.length === 1 && messages[0] === summary) return summary
+  if (messages.length === 1 && messages[0] === summary) return summary
   return t('saidReports.validationError', { fields: messages.join(', ') })
 }
 
