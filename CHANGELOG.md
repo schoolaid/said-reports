@@ -4,6 +4,8 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-31
+
 ### Corregido
 
 - Cuando un error de validación trae un solo mensaje y es el mismo del cuerpo de la respuesta (por
