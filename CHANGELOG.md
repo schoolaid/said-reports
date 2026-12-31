@@ -4,6 +4,8 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-31
+
 ### Corregido
 
 - Constructor: la caja de la descripción sale con el mismo fondo que la del título.
