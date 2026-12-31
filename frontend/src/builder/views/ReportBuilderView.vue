@@ -146,7 +146,7 @@ onBeforeRouteLeave(() => {
             <FormField v-slot="{ componentField }" name="description">
               <FormItem>
                 <FormLabel class="text-xs">{{ t('saidReports.builder.description') }}</FormLabel>
-                <FormControl><Textarea v-bind="componentField" :placeholder="t('saidReports.builder.descriptionPlaceholder')" rows="2" class="text-sm" /></FormControl>
+                <FormControl><Textarea v-bind="componentField" :placeholder="t('saidReports.builder.descriptionPlaceholder')" rows="2" class="bg-background text-sm dark:bg-background" /></FormControl>
                 <FormMessage />
               </FormItem>
             </FormField>
