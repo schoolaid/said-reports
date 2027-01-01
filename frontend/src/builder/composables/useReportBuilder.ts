@@ -113,6 +113,8 @@ export const useReportBuilder = (options: ReportBuilderOptions) => {
       }
       previewErrors.value = { ...emptyPreviewErrors(), general: [useReportsConfig().i18n.global.t('saidReports.builder.previewFailed')] }
     },
+    // Sale sola al escribir: la app no avisa de ella como de algo que pidió la persona.
+    meta: { background: true },
   })
 
   const runPreview = useDebounceFn(() => {

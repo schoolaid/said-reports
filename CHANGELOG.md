@@ -4,6 +4,11 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ## [Unreleased]
 
+### Corregido
+
+- Constructor: la petición de la vista previa va marcada con `meta: { background: true }`, para que
+  la app no avise de ella como de una acción de la persona (por ejemplo, al escribir sin conexión).
+
 ## [0.1.3] - 2026-12-31
 
 ### Corregido
