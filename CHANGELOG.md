@@ -4,6 +4,8 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-31
+
 ### Corregido
 
 - Constructor: la petición de la vista previa va marcada con `meta: { background: true }`, para que
